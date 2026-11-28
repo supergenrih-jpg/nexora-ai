@@ -1,21 +1,23 @@
 # NEXORA AI
 
-**A live showcase of AI solutions for business, built by [AI Studio](https://aistudio-saas.com).**
-NEXORA is a demonstration brand, not a SaaS product: no subscriptions, no sign-ups, no payments.
-Every part of the site is a real, working component that can be rebuilt around a client's own data and tools.
+Website for **NEXORA AI** (by [AI Studio](https://aistudio-saas.com)): AI development for small and medium-sized businesses.
 *Automate complexity. Scale exponentially.*
 
-What the demo shows:
+The site presents six services. Each one has the problem it solves, the solution, how it works, who it is useful for, and a short MP4 video showing it in action:
 
-- **Nexora Core dashboard**: an interactive workflow (data ingestion, cognitive analysis, decision and forecasting, automated execution) with a Run Demo state machine and demonstration data
-- **NEXORA AI Assistant**: a floating chat that streams answers from the OpenAI Responses API through a secure server route
-- **Lead capture demo**: a qualification form with client and server validation, consent and a honeypot. Submissions are validated and then discarded; nothing is stored
-- Solutions overview and detail pages, Privacy and Terms for a demo site
+1. AI Chatbot Development
+2. AI Assistant Development
+3. Business Process Automation
+4. AI Integration
+5. E-commerce AI Solutions
+6. Custom AI Solutions
+
+Also included: a contact form that delivers requests to Telegram, and the **NEXORA AI Assistant** chat, which streams answers from the OpenAI Responses API through a server route.
 
 ## Stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Motion · Lucide · Zod · OpenAI SDK.
-Fonts (Space Grotesk, DM Sans, OFL) are self-hosted in `src/app/fonts`, so there are no runtime requests to Google Fonts.
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Lucide, Zod, OpenAI SDK.
+Fonts (Space Grotesk, DM Sans, OFL) are self-hosted in `src/app/fonts`.
 
 ## Getting started
 
@@ -27,67 +29,69 @@ npm run dev                  # http://localhost:3000
 
 Scripts: `npm run dev`, `npm run build`, `npm start`, `npm run lint`, `npm run typecheck`.
 
-## Environment variables
+## Environment variables (all server-only)
 
-All variables are **server-only**. Do not prefix secrets with `NEXT_PUBLIC_`.
-
-| Variable | Required for | Notes |
-|---|---|---|
-| `OPENAI_API_KEY` | AI assistant | From platform.openai.com |
-| `OPENAI_MODEL` | AI assistant | Any current model that supports the Responses API. Check https://platform.openai.com/docs/models and pick one; the code never hard-codes a model name. |
-| `NEXT_PUBLIC_SITE_URL` | Metadata | Public URL, e.g. `https://nexora.example.com`. Not a secret. |
-
-### Behaviour when something is not configured
-
-| Situation | Behaviour |
+| Variable | Used for |
 |---|---|
-| No OpenAI key or model | `/api/chat` returns 503 and the chat shows *"AI assistant is not configured"*. No fake replies. |
-| Wrong key / unknown model | Chat shows a configuration error. |
+| `OPENAI_API_KEY` | AI assistant |
+| `OPENAI_MODEL` | AI assistant. Copy a current model ID from https://platform.openai.com/docs/models; the code never hard-codes one. |
+| `TELEGRAM_BOT_TOKEN` | Contact form delivery |
+| `TELEGRAM_CHAT_ID` | Contact form delivery |
+| `NEXT_PUBLIC_SITE_URL` | Public URL for metadata (not a secret) |
 
-## Lead form in a client project
+If something is missing, the site says so instead of pretending. Without OpenAI, the chat shows "AI assistant is not configured". Without Telegram, the form asks visitors to write on Telegram or by email.
 
-`src/app/api/leads/route.ts` validates the request exactly as a production endpoint would and then discards it. In a client build, saving (database or CRM) and notifications (email, Telegram, Slack) go where the route marks the integration point.
+### Telegram setup (about 3 minutes)
+
+1. In Telegram, open **@BotFather**, send `/newbot` and follow the steps. Copy the token it gives you → `TELEGRAM_BOT_TOKEN`.
+2. Open your new bot and send it any message (for example "hi").
+3. In a browser, open `https://api.telegram.org/bot<TOKEN>/getUpdates` (with your token). Find `"chat":{"id":123456789` → that number is `TELEGRAM_CHAT_ID`.
+4. Add both variables in Vercel → Settings → Environment Variables and redeploy.
+
+Requests are sent as plain text, so nothing a visitor types is interpreted as markup. `/api/leads` returns success only after Telegram confirms delivery.
+
+## Editing content
+
+- Services, texts, "Useful for" lists, video paths: `src/config/services.ts`
+- Contacts (email, Telegram username), name, description: `src/config/site.ts`
+- Assistant knowledge and rules: `src/lib/assistant-prompt.ts`
+
+## Videos
+
+The six videos live in `public/videos` (MP4 plus JPG posters, 1280×720, about 0.4 MB each). They play muted and looped only while visible, and never autoplay for visitors who prefer reduced motion. A fullscreen button is available.
+
+They are generated from code in `video-src/`: each scene is an HTML page with a deterministic timeline, rendered frame by frame in Chrome and encoded with ffmpeg.
+
+```bash
+pip install playwright           # needs Chrome and ffmpeg installed
+cd video-src
+python3 render.py scenes/chatbot.html ../public/videos/chatbot.mp4
+```
+
+Edit the captions or the scene inside `video-src/scenes/*.html` and re-render.
 
 ## Architecture
 
 ```
 src/
-  app/
-    page.tsx                 landing page
-    api/chat/route.ts        assistant endpoint (NDJSON stream)
-    api/leads/route.ts       lead form demo (validate, then discard)
-    demo, features, services, contact, privacy, terms
-    opengraph-image.tsx, sitemap.ts, robots.ts
+  app/            page.tsx (home), privacy, terms, api/chat, api/leads, opengraph-image, sitemap, robots
   components/
-    hero/        Hero, Ribbons (SVG light ribbons), Starfield (canvas)
-    dashboard/   WorkflowDashboard, WorkflowNode, MiniCharts, useWorkflowRun, demo-data
-    chat/        ChatWidget
-    sections/    Showcase, Features, Services, ContactSection, ConsultationForm
-    layout/      Navbar, Footer
-    ui/          Button, Badge, Field, Logo, OpenChatButton, PageHeader, SectionHeading, LegalPage
-  config/        site.ts (brand, "built by" link), content.ts (solutions copy), assistant.ts
-  lib/           env, openai, assistant-prompt, validation, rate-limit, http
+    hero/         Hero, Ribbons (SVG light ribbons), Starfield (canvas)
+    services/     ServiceNavigator, ServiceSection, ServiceVideo, DiscussButton
+    sections/     Process, Contact, ContactForm
+    chat/         ChatWidget
+    layout/       Navbar, Footer
+    ui/           Button, Badge, Field, Logo, PageHeader, SectionHeading, LegalPage
+  config/         services.ts, site.ts, assistant.ts
+  lib/            env, openai, assistant-prompt, telegram, validation, rate-limit, http
+video-src/        video scenes and renderer
+public/videos/    rendered MP4s and posters
 ```
 
-### Key decisions
-
-- **Secrets stay on the server.** `lib/env.ts` and `lib/openai.ts` import `server-only`, so a build fails if a client component imports them.
-- **Assistant.** System prompt in `lib/assistant-prompt.ts`. Requests use `store: false` and `max_output_tokens: 600`. Limits: 1000 characters per message, 20 messages per conversation, 48 KB body. Replies stream as NDJSON (`delta` / `done` / `error`).
-- **Rate limiting.** `lib/rate-limit.ts` is an in-memory fixed window (chat: 8/min and 120/day per IP; leads: 5 per 10 min). On Vercel memory is per instance; for strict limits swap it for Upstash Redis (`@upstash/ratelimit`). Call sites only use `rateLimit()`.
-- **Lead form.** Validated twice (client for UX, Zod on the server), honeypot field, required consent. The demo never stores or logs submissions, and the UI says so.
-- **Demo data.** Everything in the dashboard comes from `components/dashboard/demo-data.ts` and is labelled as demonstration data in the UI.
-- **Honest demo.** A banner and the footer say the site is a demonstration by AI Studio; there is no login, pricing or checkout; the assistant sends real enquiries to aistudio-saas.com.
-- **Accessibility and motion.** Skip link, visible focus, keyboard navigation, ARIA tabs/progress/live regions, and `prefers-reduced-motion` disables ribbon drift, star twinkle and long transitions.
-
-## Before publishing
-
-- Check the "built by" name and link in `src/config/site.ts`.
-- Fill the bracketed placeholders in `/privacy` and `/terms`.
-- Set `OPENAI_API_KEY`, `OPENAI_MODEL` and `NEXT_PUBLIC_SITE_URL` in the hosting provider.
+Security: secrets are only read in `server-only` modules. Both APIs validate input with Zod, limit body size and rate-limit by IP (in memory; use Upstash Redis for strict limits on Vercel). Logs contain status codes only, never personal data. The lead form has a honeypot and requires consent.
 
 ## Deploying to Vercel
 
-1. Import the GitHub repository in Vercel (framework preset: Next.js).
-2. Add the environment variables above for **Production** (and Preview if needed).
-3. Deploy. Then add a custom domain under **Settings → Domains**, e.g. a subdomain `nexora.<your-domain>`, and create the CNAME record shown by Vercel at your DNS provider (with Cloudflare, set the record to *DNS only*).
-4. Set `NEXT_PUBLIC_SITE_URL` to the final URL and redeploy.
+1. Import the GitHub repository in Vercel (preset: Next.js).
+2. Add the environment variables above and deploy. Every push to `main` redeploys automatically.
+3. Optional custom domain: Settings → Domains, e.g. `nexora.<your-domain>`, then add the CNAME record shown by Vercel at your DNS provider (with Cloudflare, set it to *DNS only*).

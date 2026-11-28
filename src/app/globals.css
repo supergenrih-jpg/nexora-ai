@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   NEXORA design tokens
+   One source of truth for color, type, spacing, radii, glow, gradients.
+------------------------------------------------------------------- */
+:root {
+  /* color */
+  --nx-void: #000000;
+  --nx-panel: rgba(9, 12, 24, 0.72);
+  --nx-panel-solid: #080b16;
+  --nx-panel-raised: rgba(16, 21, 40, 0.8);
+  --nx-line: rgba(255, 255, 255, 0.08);
+  --nx-line-strong: rgba(255, 255, 255, 0.16);
+  --nx-text: #eef1fa;
+  --nx-muted: #8d96ae;
+  --nx-faint: #5b6378;
+  --nx-cyan: #19e3ff;
+  --nx-blue: #2f6bff;
+  --nx-magenta: #ff2bd6;
+  --nx-ok: #35f0a1;
+  --nx-warn: #ffc24b;
+  --nx-danger: #ff5c7a;
+
+  /* gradients */
+  --nx-grad: linear-gradient(90deg, var(--nx-blue) 0%, #7a3dff 52%, var(--nx-magenta) 100%);
+  --nx-grad-frame: linear-gradient(120deg, var(--nx-cyan) 0%, var(--nx-blue) 45%, var(--nx-magenta) 100%);
+
+  /* glow */
+  --nx-glow-cyan: 0 0 24px rgba(25, 227, 255, 0.35);
+  --nx-glow-magenta: 0 0 24px rgba(255, 43, 214, 0.35);
+  --nx-glow-frame: 0 0 40px rgba(25, 227, 255, 0.28), 0 0 90px rgba(255, 43, 214, 0.22);
+
+  /* radii — small for controls, medium for panels; no pill-everything */
+  --nx-r-sm: 8px;
+  --nx-r-md: 14px;
+  --nx-r-lg: 20px;
+
+  /* spacing rhythm */
+  --nx-section-y: clamp(4rem, 7vw, 6.5rem);
+  --nx-gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@theme inline {
+  --color-void: var(--nx-void);
+  --color-panel: var(--nx-panel-solid);
+  --color-line: var(--nx-line);
+  --color-text: var(--nx-text);
+  --color-muted: var(--nx-muted);
+  --color-faint: var(--nx-faint);
+  --color-cyan: var(--nx-cyan);
+  --color-blue: var(--nx-blue);
+  --color-magenta: var(--nx-magenta);
+  --color-ok: var(--nx-ok);
+  --color-warn: var(--nx-warn);
+  --color-danger: var(--nx-danger);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--nx-void);
+  color: var(--nx-text);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(25, 227, 255, 0.3);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--nx-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+[id] {
+  scroll-margin-top: 88px;
+}
+
+@layer components {
+/* ---------- reusable surfaces ---------- */
+.nx-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--nx-gutter);
+}
+
+.nx-glass {
+  background: var(--nx-panel);
+  border: 1px solid var(--nx-line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* thin neon gradient border via mask */
+.nx-neon-border {
+  position: relative;
+}
+.nx-neon-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--nx-grad-frame);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.nx-grad-text {
+  background: var(--nx-grad-frame);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+  select.nx-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238d96ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+  }
+}
+
+/* ---------- motion ---------- */
+@keyframes nx-ribbon-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes nx-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes nx-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.nx-pulse {
+  animation: nx-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

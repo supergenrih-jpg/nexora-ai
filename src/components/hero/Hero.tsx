@@ -1,9 +1,10 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import { Play } from "lucide-react";
+import { Check, Send } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { Badge } from "@/components/ui/Badge";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { Ribbons } from "./Ribbons";
 import { Starfield } from "./Starfield";
 import type { ReactNode } from "react";
@@ -30,31 +31,45 @@ export function Hero({ children }: { children?: ReactNode }) {
 
       <div className="nx-container flex flex-col items-center text-center">
         <motion.div {...rise(0)}>
-          <Badge>AI DEVELOPMENT FOR BUSINESS</Badge>
+          <Badge>AI CHATBOTS, ASSISTANTS AND AUTOMATION</Badge>
         </motion.div>
 
         <motion.h1
           id="hero-title"
           {...rise(0.08)}
-          className="mt-6 max-w-[16ch] text-[clamp(2.5rem,6.4vw,4.75rem)] font-semibold text-white md:max-w-none"
+          className="mt-6 max-w-[20ch] text-[clamp(2.4rem,5.8vw,4.4rem)] font-semibold text-white"
         >
-          Automate complexity. <span className="whitespace-nowrap">Scale exponentially.</span>
+          Stop losing customers to slow replies and manual work
         </motion.h1>
 
         <motion.p {...rise(0.16)} className="mt-6 max-w-[60ch] text-[1.05rem] text-muted md:text-lg">
-          We build AI chatbots, intelligent assistants and automations that answer your customers, take routine work
-          off your team and help your business grow. 100% remote, any budget welcome.
+          We build AI that answers your customers 24/7 and takes routine work off your team. Tell us your budget, and
+          we&rsquo;ll build what fits it.
         </motion.p>
 
         <motion.div {...rise(0.24)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
           <ButtonLink href="/#contact" size="lg">
-            Discuss your project
+            Get a free proposal
           </ButtonLink>
-          <ButtonLink href="/#services" variant="outline" size="lg">
-            See solutions in action
-            <Play size={15} className="text-magenta transition-transform group-hover:translate-x-0.5" />
-          </ButtonLink>
+          <a
+            href={`https://t.me/${siteConfig.contact.telegram}`}
+            target="_blank"
+            rel="noopener"
+            className={buttonClasses("outline", "lg")}
+          >
+            <Send size={16} className="text-cyan" />
+            Write on Telegram
+          </a>
         </motion.div>
+
+        <motion.ul {...rise(0.3)} className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.92rem] text-muted">
+          {["Any budget welcome", "Free first call", "100% remote", "You own the result"].map((x) => (
+            <li key={x} className="flex items-center gap-1.5">
+              <Check size={16} className="text-ok" />
+              {x}
+            </li>
+          ))}
+        </motion.ul>
       </div>
 
       {children && (
@@ -66,7 +81,7 @@ export function Hero({ children }: { children?: ReactNode }) {
                 animate: { opacity: 1, y: 0, scale: 1 },
                 transition: { duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] as const },
               })}
-          className="nx-container mt-16 md:mt-20"
+          className="nx-container mt-14 md:mt-16"
         >
           {children}
         </motion.div>

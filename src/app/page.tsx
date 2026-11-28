@@ -1,7 +1,8 @@
 import { Hero } from "@/components/hero/Hero";
-import { ServiceNavigator } from "@/components/services/ServiceNavigator";
+import { ProblemPicker } from "@/components/services/ProblemPicker";
 import { ServiceSection } from "@/components/services/ServiceSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { CtaBand } from "@/components/sections/CtaBand";
 import { Process } from "@/components/sections/Process";
 import { Contact } from "@/components/sections/Contact";
 import { services } from "@/config/services";
@@ -10,17 +11,20 @@ export default function Home() {
   return (
     <>
       <Hero>
-        <ServiceNavigator />
+        <ProblemPicker />
       </Hero>
       <section id="services" aria-labelledby="services-title" className="pt-[var(--nx-section-y)]">
         <div className="nx-container pb-14">
-          <SectionHeading id="services-title" title="Six ways AI can work for your business">
-            For each service: the problem it solves, how the solution works, who it helps, and a short video of it in
-            action.
+          <SectionHeading id="services-title" title="Six problems we solve with AI">
+            Each one: what it costs you today, what changes with AI, and a short video of it working.
           </SectionHeading>
         </div>
-        {services.map((s, i) => (
+        {services.slice(0, 3).map((s, i) => (
           <ServiceSection key={s.id} s={s} flip={i % 2 === 1} />
+        ))}
+        <CtaBand />
+        {services.slice(3).map((s, i) => (
+          <ServiceSection key={s.id} s={s} flip={(i + 3) % 2 === 1} />
         ))}
       </section>
       <Process />

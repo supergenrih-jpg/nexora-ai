@@ -16,6 +16,9 @@ export type Service = {
   how: { title: string; text: string }[];
   usefulFor: { who: string; what: string }[];
   video: { src: string; poster: string; label: string };
+  problem: string; // button label in the customer's words
+  before: string;
+  after: string;
 };
 
 export const services: Service[] = [
@@ -48,6 +51,9 @@ export const services: Service[] = [
       { who: "Service companies", what: "Requests collected with all the details your team needs." },
     ],
     video: { src: "/videos/chatbot.mp4", poster: "/videos/chatbot.jpg", label: "A website chatbot answering a customer at night and saving the lead" },
+    problem: "Customers wait for replies",
+    before: "Messages at night and on weekends go unanswered, and buyers go to competitors.",
+    after: "Every customer gets an instant answer 24/7, and every lead lands in your CRM.",
   },
   {
     id: "ai-assistants",
@@ -78,6 +84,9 @@ export const services: Service[] = [
       { who: "Agencies and consultancies", what: "Reports and briefs drafted from project files." },
     ],
     video: { src: "/videos/assistant.mp4", poster: "/videos/assistant.jpg", label: "A team assistant finding a refund policy and drafting the reply" },
+    problem: "My team wastes hours searching",
+    before: "Your team digs through files and chats for the same answers every day.",
+    after: "Answers from your own documents in seconds, plus a ready draft reply.",
   },
   {
     id: "process-automation",
@@ -108,6 +117,9 @@ export const services: Service[] = [
       { who: "Marketing teams", what: "Leads routed and followed up the moment they arrive." },
     ],
     video: { src: "/videos/automation.mp4", poster: "/videos/automation.jpg", label: "An order email processed into a CRM record, an invoice and a Telegram alert" },
+    problem: "We copy data by hand",
+    before: "Orders and invoices are retyped between email, CRM and spreadsheets.",
+    after: "Orders are processed automatically. Your team only approves.",
   },
   {
     id: "ai-integration",
@@ -138,6 +150,9 @@ export const services: Service[] = [
       { who: "Internal tools", what: "AI buttons added exactly where your team needs them." },
     ],
     video: { src: "/videos/integration.mp4", poster: "/videos/integration.jpg", label: "AI added inside a help desk: tickets tagged, prioritised and summarised" },
+    problem: "Our tools are full of unsorted work",
+    before: "Your CRM and help desk hold the data, but people still sort everything by hand.",
+    after: "AI inside your existing tools sorts, prioritises and summarises for you.",
   },
   {
     id: "ecommerce-ai",
@@ -168,6 +183,9 @@ export const services: Service[] = [
       { who: "Beauty and health stores", what: "Product routines tailored to each customer." },
     ],
     video: { src: "/videos/ecommerce.mp4", poster: "/videos/ecommerce.jpg", label: "A shopping assistant recommending running shoes and adding them to the cart" },
+    problem: "Shoppers leave without buying",
+    before: "Visitors can't find the right product in your catalogue and leave.",
+    after: "An AI consultant recommends the right product and helps them check out.",
   },
   {
     id: "custom-ai",
@@ -198,6 +216,9 @@ export const services: Service[] = [
       { who: "Start-ups", what: "AI-powered products built from idea to launch." },
     ],
     video: { src: "/videos/custom.mp4", poster: "/videos/custom.jpg", label: "A custom invoice-control system extracting data and flagging a duplicate" },
+    problem: "No ready tool fits our process",
+    before: "Your workflow is unique, so off-the-shelf software never quite works.",
+    after: "A custom AI system built around your process. You own it.",
   },
 ];
 

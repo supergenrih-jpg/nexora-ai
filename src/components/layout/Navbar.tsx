@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "@/components/ui/Logo";
-import { ButtonLink } from "@/components/ui/Button";
-import { navLinks, resourceLinks } from "@/config/site";
+import { OpenChatButton } from "@/components/ui/OpenChatButton";
+import { builtBy, navLinks, resourceLinks } from "@/config/site";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -52,6 +52,21 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
+      <div className="border-b border-line bg-[linear-gradient(90deg,rgba(25,227,255,0.10),rgba(47,107,255,0.08),rgba(255,43,214,0.10))]">
+        <p className="nx-container flex h-8 items-center justify-center gap-1.5 text-center text-[0.76rem] text-muted">
+          <span className="max-sm:hidden">Demo project by {builtBy.name}: a showcase of AI solutions for business.</span>
+          <span className="sm:hidden">Demo project by {builtBy.name}</span>
+          <a
+            href={builtBy.url}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-0.5 text-text underline-offset-2 hover:text-cyan hover:underline"
+          >
+            Visit {builtBy.name}
+            <ArrowUpRight size={13} />
+          </a>
+        </p>
+      </div>
       <nav className="nx-container flex h-[72px] items-center justify-between" aria-label="Main">
         <Logo />
 
@@ -102,15 +117,9 @@ export function Navbar() {
             </AnimatePresence>
           </div>
 
-          <Link
-            href="/login"
-            className="rounded-md px-3.5 py-2 text-[0.92rem] text-muted transition-colors hover:text-text"
-          >
-            Login
-          </Link>
-          <ButtonLink href="/#consultation" size="sm" className="ml-3">
-            Get Started Free
-          </ButtonLink>
+          <OpenChatButton size="sm" className="ml-3">
+            Talk to the AI
+          </OpenChatButton>
         </div>
 
         <button
@@ -128,13 +137,13 @@ export function Navbar() {
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "calc(100dvh - 72px)" }}
+            animate={{ opacity: 1, height: "calc(100dvh - 104px)" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
             className="overflow-y-auto bg-black/95 md:hidden"
           >
             <div className="nx-container flex flex-col gap-1 py-6">
-              {[...navLinks, ...resourceLinks, { label: "Login", href: "/login" }].map((l) => (
+              {[...navLinks, ...resourceLinks].map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
@@ -144,9 +153,7 @@ export function Navbar() {
                   {l.label}
                 </Link>
               ))}
-              <ButtonLink href="/#consultation" size="lg" className="mt-6" onClick={() => setMobileOpen(false)}>
-                Get Started Free
-              </ButtonLink>
+              <OpenChatButton size="lg" className="mt-6" onClick={() => setMobileOpen(false)} />
             </div>
           </motion.div>
         )}

@@ -3,6 +3,7 @@ import { Blocks, Bot, BrainCircuit, Plug, ShoppingBag, Workflow, type LucideIcon
 /**
  * Marketing content shared by the home page and the detail pages.
  * No prices, client names, testimonials or measured results are stated here on purpose.
+ * NEXORA is a demonstration brand; these describe solutions AI Studio builds to order.
  */
 export type Offering = {
   id: string;
@@ -13,7 +14,6 @@ export type Offering = {
     summary: string;
     value: string[];
     examples: string[];
-    formOption: string;
   };
 };
 
@@ -35,7 +35,6 @@ export const offerings: Offering[] = [
         "Every conversation can end with a captured lead or a clear next step",
       ],
       examples: ["Website chat", "WhatsApp or Telegram", "Lead qualification", "FAQ and policy answers"],
-      formOption: "AI chatbot",
     },
   },
   {
@@ -54,7 +53,6 @@ export const offerings: Offering[] = [
         "New team members get up to speed with fewer interruptions",
       ],
       examples: ["Knowledge base Q&A", "Proposal drafting", "Meeting summaries", "Internal help desk"],
-      formOption: "AI business assistant",
     },
   },
   {
@@ -73,7 +71,6 @@ export const offerings: Offering[] = [
         "Reports assemble themselves on a schedule",
       ],
       examples: ["Order and invoice processing", "Lead routing", "Follow-up sequences", "Scheduled reporting"],
-      formOption: "Workflow automation",
     },
   },
   {
@@ -92,7 +89,6 @@ export const offerings: Offering[] = [
         "Features can be rolled out step by step",
       ],
       examples: ["CRM enrichment", "Ticket triage in your help desk", "Document classification", "Custom API endpoints"],
-      formOption: "AI integration",
     },
   },
   {
@@ -111,7 +107,6 @@ export const offerings: Offering[] = [
         "Support requests sorted by urgency before an agent sees them",
       ],
       examples: ["Product recommendations", "Order tracking answers", "Returns triage", "Product description drafts"],
-      formOption: "E-commerce AI",
     },
   },
   {
@@ -130,34 +125,6 @@ export const offerings: Offering[] = [
         "Starts with a small prototype to prove the idea",
       ],
       examples: ["Document processing pipelines", "Forecasting tools", "Internal dashboards", "AI-powered products"],
-      formOption: "Custom AI solution",
     },
   },
 ];
-
-export const pricingTiers = [
-  {
-    name: "Custom AI Solutions",
-    description: "For a specific product or system built from scratch around your workflow and data.",
-    includes: ["Discovery and technical design", "Prototype before full build", "Production deployment", "Handover and documentation"],
-    cta: "Discuss a custom build",
-    service: "Custom AI solution",
-    featured: false,
-  },
-  {
-    name: "Tailored Business Automation",
-    description: "For chatbots, assistants and automations that plug into the tools you already use.",
-    includes: ["Process mapping", "Chatbot or assistant setup", "Integrations with your tools", "Monitoring and improvements"],
-    cta: "Plan your automation",
-    service: "Workflow automation",
-    featured: true,
-  },
-  {
-    name: "Request a Consultation",
-    description: "Not sure where to start? We review your processes and point out what is worth automating first.",
-    includes: ["Free first conversation", "Review of current tools", "Prioritised list of opportunities", "No obligation"],
-    cta: "Book a free consultation",
-    service: "Not sure yet",
-    featured: false,
-  },
-] as const;

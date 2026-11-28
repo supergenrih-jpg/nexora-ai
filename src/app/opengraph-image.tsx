@@ -33,14 +33,14 @@ export default function OpengraphImage() {
             color: "#d9f7ff",
           }}
         >
-          NEXT-GEN INTELLIGENCE LAYER
+          AI SOLUTIONS FOR BUSINESS
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 36, fontSize: 80, fontWeight: 700, lineHeight: 1.05 }}>
           <span>Automate complexity.</span>
           <span>Scale exponentially.</span>
         </div>
         <div style={{ display: "flex", marginTop: 36, fontSize: 30, color: "#8d96ae" }}>
-          NEXORA AI · AI assistants, automation and custom AI for growing businesses
+          NEXORA AI: a live showcase of AI assistants and automation, built by AI Studio
         </div>
       </div>
     ),

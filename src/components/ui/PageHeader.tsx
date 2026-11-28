@@ -3,7 +3,7 @@ import { Starfield } from "@/components/hero/Starfield";
 
 export function PageHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <header className="relative isolate overflow-hidden pt-[140px] pb-14 md:pt-[170px]">
+    <header className="relative isolate overflow-hidden pt-[170px] pb-14 md:pt-[200px]">
       <div className="absolute inset-0 -z-10">
         <Starfield className="absolute inset-0" density={0.00008} />
         <div className="absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(47,107,255,0.22),transparent)]" />

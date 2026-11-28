@@ -14,7 +14,7 @@ export function Services() {
             customers.
           </SectionHeading>
           <ButtonLink href="/services" variant="outline" className="self-start md:self-auto">
-            All service details
+            All solutions in detail
           </ButtonLink>
         </div>
 

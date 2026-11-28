@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field, inputClasses } from "@/components/ui/Field";
-import { businessTypes, serviceOptions, siteConfig } from "@/config/site";
+import { businessTypes, serviceOptions } from "@/config/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
 type Errors = Partial<Record<"name" | "email" | "company" | "businessType" | "service" | "message" | "consent", string>>;
@@ -79,13 +79,14 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
     return (
       <div role="status" className="flex flex-col items-start gap-4 py-6">
         <CheckCircle2 size={40} className="text-ok" />
-        <h3 className="font-display text-2xl font-semibold">Request received</h3>
-        <p className="max-w-[46ch] text-muted">
-          Thanks. Your consultation request is saved. We&rsquo;ll reply to <span className="text-text">{email}</span> to
-          arrange a time.
+        <h3 className="font-display text-2xl font-semibold">Demo request validated</h3>
+        <p className="max-w-[48ch] text-muted">
+          The server checked every field and accepted the request from <span className="text-text">{email}</span>. In a
+          live project it would now be saved to your CRM and your team would be notified. In this demo nothing was
+          stored or sent.
         </p>
         <Button variant="outline" onClick={() => setStatus("idle")}>
-          Send another request
+          Try the form again
         </Button>
       </div>
     );
@@ -95,6 +96,10 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
     errors[k] ? { "aria-invalid": true as const, "aria-describedby": `lead-${k}-error` } : {};
 
   return (
+    <>
+    <p className="mb-6 rounded-[10px] border border-cyan/30 bg-cyan/[0.06] px-3.5 py-2.5 text-[0.84rem] text-[#cdf6ff]">
+      Demonstration form. Submissions are validated, not saved.
+    </p>
     <form noValidate onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
       <Field id="lead-name" label="Name" error={errors.name}>
         <input id="lead-name" name="name" autoComplete="name" maxLength={100} className={inputClasses} {...err("name")} />
@@ -157,11 +162,11 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
             {...err("consent")}
           />
           <span>
-            I agree that {siteConfig.name} stores these details to respond to my request, as described in the{" "}
+            I agree to the{" "}
             <Link href="/privacy" className="text-text underline underline-offset-2 hover:text-cyan">
               Privacy Policy
             </Link>
-            .
+            . Demo form: nothing is stored or sent.
           </span>
         </label>
         {errors.consent && (
@@ -181,13 +186,14 @@ export function ConsultationForm({ defaultService }: { defaultService?: string }
         <Button type="submit" size="lg" disabled={status === "submitting"} className="w-full sm:w-auto">
           {status === "submitting" ? (
             <>
-              <Loader2 size={17} className="animate-spin" /> Sending request…
+              <Loader2 size={17} className="animate-spin" /> Checking…
             </>
           ) : (
-            "Request a consultation"
+            "Submit demo request"
           )}
         </Button>
       </div>
     </form>
+    </>
   );
 }

@@ -20,7 +20,7 @@ export default function FeaturesPage() {
       </div>
       <div className="nx-container -mt-10 mb-10 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-center">
         <ButtonLink href="/demo" variant="outline">Try the interactive demo</ButtonLink>
-        <ButtonLink href="/#consultation">Request a consultation</ButtonLink>
+        <ButtonLink href="/#lead-demo">Try the lead form demo</ButtonLink>
       </div>
     </>
   );

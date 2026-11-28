@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { WorkflowDashboard } from "@/components/dashboard/WorkflowDashboard";
-import { ButtonLink } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
+import { builtBy } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Interactive demo",
@@ -37,7 +38,9 @@ export default function DemoPage() {
           ))}
         </ol>
         <div className="mt-12 flex justify-center">
-          <ButtonLink href="/#consultation" size="lg">Map this to your business</ButtonLink>
+          <a href={builtBy.url} target="_blank" rel="noopener" className={buttonClasses("primary", "lg")}>
+            Get this built for your business
+          </a>
         </div>
       </section>
     </>

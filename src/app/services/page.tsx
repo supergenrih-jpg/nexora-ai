@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { ButtonLink } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
+import { builtBy } from "@/config/site";
 import { offerings } from "@/config/content";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Solutions",
   description: "AI chatbot development, AI assistants, business process automation, AI integration, e-commerce AI and custom AI solutions.",
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader title="Services">
-        What we build, what it changes for your business, and where it usually starts.
+      <PageHeader title="Solutions in detail">
+        What can be built, what it changes for a business, and where it usually starts.
       </PageHeader>
 
       <div className="nx-container pb-[var(--nx-section-y)]">
@@ -53,20 +54,21 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <ButtonLink
-                    href={`/contact?service=${encodeURIComponent(o.service.formOption)}`}
-                    variant="outline"
-                    className="mt-8 self-start"
+                  <a
+                    href={builtBy.url}
+                    target="_blank"
+                    rel="noopener"
+                    className={buttonClasses("outline", "md", "mt-8 self-start")}
                   >
-                    Discuss this service
-                  </ButtonLink>
+                    Order this from {builtBy.name}
+                  </a>
                 </div>
               </section>
             );
           })}
         </div>
         <p className="mt-10 text-center text-[0.9rem] text-faint">
-          Pricing depends on scope and requirements. You receive a written quote before any work starts.
+          NEXORA is a demonstration project. Each of these solutions is built to order by {builtBy.name}, scoped to the budget you have.
         </p>
       </div>
     </>

@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       <section>
         <h2>What we collect</h2>
         <ul>
-          <li>Contact form: your name, email, optional company, type of business, the service you need, optional budget and the description of your task.</li>
+          <li>Contact form: the form is not sent to this website. It builds a message from what you enter and opens Telegram (or your email app) with it, so the message only reaches us if you send it yourself.</li>
           <li>AI assistant: the messages you type into the chat window.</li>
           <li>Technical data: your IP address is held briefly in server memory to prevent abuse. It is not stored.</li>
         </ul>
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <section>
         <h2>How we use it</h2>
         <ul>
-          <li>Contact form requests are delivered to our Telegram so we can reply to you. We use them only to discuss your project.</li>
+          <li>Messages you send us on Telegram or by email are used only to discuss your project.</li>
           <li>Chat messages are sent to OpenAI to generate the assistant&rsquo;s replies, with storage disabled on the request. This website does not keep chat history. Please don&rsquo;t share sensitive personal data in the chat.</li>
         </ul>
       </section>
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         <h2>Service providers</h2>
         <ul>
           <li>Vercel hosts the website.</li>
-          <li>Telegram delivers contact form requests to us.</li>
+          <li>Telegram and your email provider deliver the messages you choose to send us.</li>
           <li>OpenAI generates the AI assistant&rsquo;s replies.</li>
         </ul>
       </section>

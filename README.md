@@ -12,7 +12,7 @@ The site presents six services. Each one has the problem it solves, the solution
 5. E-commerce AI Solutions
 6. Custom AI Solutions
 
-Also included: a contact form that delivers requests to Telegram, and the **NEXORA AI Assistant** chat, which streams answers from the OpenAI Responses API through a server route.
+Also included: a contact form that opens Telegram with a ready message (no backend, same approach as the AI Studio portfolio), and the **NEXORA AI Assistant** chat, which streams answers from the OpenAI Responses API through a server route.
 
 ## Stack
 
@@ -35,20 +35,13 @@ Scripts: `npm run dev`, `npm run build`, `npm start`, `npm run lint`, `npm run t
 |---|---|
 | `OPENAI_API_KEY` | AI assistant |
 | `OPENAI_MODEL` | AI assistant. Copy a current model ID from https://platform.openai.com/docs/models; the code never hard-codes one. |
-| `TELEGRAM_BOT_TOKEN` | Contact form delivery |
-| `TELEGRAM_CHAT_ID` | Contact form delivery |
 | `NEXT_PUBLIC_SITE_URL` | Public URL for metadata (not a secret) |
 
-If something is missing, the site says so instead of pretending. Without OpenAI, the chat shows "AI assistant is not configured". Without Telegram, the form asks visitors to write on Telegram or by email.
+Without OpenAI, the chat honestly shows "AI assistant is not configured" instead of fake replies.
 
-### Telegram setup (about 3 minutes)
+## Contact form
 
-1. In Telegram, open **@BotFather**, send `/newbot` and follow the steps. Copy the token it gives you → `TELEGRAM_BOT_TOKEN`.
-2. Open your new bot and send it any message (for example "hi").
-3. In a browser, open `https://api.telegram.org/bot<TOKEN>/getUpdates` (with your token). Find `"chat":{"id":123456789` → that number is `TELEGRAM_CHAT_ID`.
-4. Add both variables in Vercel → Settings → Environment Variables and redeploy.
-
-Requests are sent as plain text, so nothing a visitor types is interpreted as markup. `/api/leads` returns success only after Telegram confirms delivery.
+No server and no bot. The form checks the fields, builds a message from them and opens `https://t.me/<username>?text=<message>` in a new tab, so the visitor only presses Send in Telegram. The success screen shows the message with "Open Telegram", "Send by email" and "Copy message" as fallbacks. The username and email are in `src/config/site.ts`.
 
 ## Editing content
 
@@ -74,7 +67,7 @@ Edit the captions or the scene inside `video-src/scenes/*.html` and re-render.
 
 ```
 src/
-  app/            page.tsx (home), privacy, terms, api/chat, api/leads, opengraph-image, sitemap, robots
+  app/            page.tsx (home), privacy, terms, api/chat, opengraph-image, sitemap, robots
   components/
     hero/         Hero, Ribbons (SVG light ribbons), Starfield (canvas)
     services/     ServiceNavigator, ServiceSection, ServiceVideo, DiscussButton
@@ -83,12 +76,12 @@ src/
     layout/       Navbar, Footer
     ui/           Button, Badge, Field, Logo, PageHeader, SectionHeading, LegalPage
   config/         services.ts, site.ts, assistant.ts
-  lib/            env, openai, assistant-prompt, telegram, validation, rate-limit, http
+  lib/            env, openai, assistant-prompt, validation, rate-limit, http
 video-src/        video scenes and renderer
 public/videos/    rendered MP4s and posters
 ```
 
-Security: secrets are only read in `server-only` modules. Both APIs validate input with Zod, limit body size and rate-limit by IP (in memory; use Upstash Redis for strict limits on Vercel). Logs contain status codes only, never personal data. The lead form has a honeypot and requires consent.
+Security: secrets are only read in `server-only` modules. The chat API validates input with Zod, limit body size and rate-limit by IP (in memory; use Upstash Redis for strict limits on Vercel). Logs contain status codes only, never personal data.
 
 ## Deploying to Vercel
 

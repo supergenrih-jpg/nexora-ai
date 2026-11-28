@@ -13,8 +13,8 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   contact: {
     email: "hello.aistudiodeveloper@gmail.com",
-    // Telegram username without @ — check it before launch.
-    telegram: "aideveloperstudio",
+    // Telegram username without @ (same as the AI Studio portfolio).
+    telegram: "AiDeveloperStudio",
   },
 } as const;
 

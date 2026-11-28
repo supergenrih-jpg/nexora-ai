@@ -1,104 +1,130 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import Link from "next/link";
-import { CheckCircle2, Loader2 } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { useEffect, useState, type FormEvent } from "react";
+import { Check, Copy, Mail, Send } from "lucide-react";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Field, inputClasses } from "@/components/ui/Field";
 import { businessTypes, serviceOptions, siteConfig } from "@/config/site";
 
-type Status = "idle" | "submitting" | "success" | "error";
-type Key = "name" | "email" | "company" | "businessType" | "service" | "budget" | "message" | "consent";
+/**
+ * Contact form without a backend: everything the visitor fills in becomes a ready
+ * message, and Telegram opens with that message prefilled (same approach as the
+ * AI Studio portfolio). Email and copy are offered as fallbacks.
+ */
+type Key = "name" | "businessType" | "service" | "message";
 type Errors = Partial<Record<Key, string>>;
+type Values = { name: string; company: string; businessType: string; service: string; budget: string; message: string };
 
 export const SELECT_SERVICE_EVENT = "nexora:select-service";
 
-function validate(d: Record<string, FormDataEntryValue | null>): Errors {
+const EMPTY: Values = { name: "", company: "", businessType: "", service: "", budget: "", message: "" };
+
+function validate(v: Values): Errors {
   const e: Errors = {};
-  const s = (k: string) => String(d[k] ?? "").trim();
-  if (s("name").length < 2) e.name = "Please enter your name";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s("email"))) e.email = "Please enter a valid email";
-  if (!s("businessType")) e.businessType = "Please choose your type of business";
-  if (!s("service")) e.service = "Please choose a service";
-  if (s("message").length < 10) e.message = "Please describe your task in at least 10 characters";
-  if (d.consent !== "on") e.consent = "Please accept the privacy policy to continue";
+  if (v.name.trim().length < 2) e.name = "Please enter your name";
+  if (!v.businessType) e.businessType = "Please choose your type of business";
+  if (!v.service) e.service = "Please choose a service";
+  if (v.message.trim().length < 10) e.message = "Please describe your task in at least 10 characters";
   return e;
 }
 
-export function ContactForm() {
-  const [status, setStatus] = useState<Status>("idle");
-  const [errors, setErrors] = useState<Errors>({});
-  const [formError, setFormError] = useState<string | null>(null);
-  const [service, setService] = useState("");
-  const formRef = useRef<HTMLFormElement>(null);
+function buildMessage(v: Values) {
+  const lines = [`Hi! I'm ${v.name.trim()}${v.company.trim() ? ` from ${v.company.trim()}` : ""}.`];
+  lines.push(v.service === "Not sure yet" ? "I'd like advice on an AI solution for my business." : `I'm interested in ${v.service}.`);
+  lines.push("");
+  lines.push(`Business: ${v.businessType}`);
+  if (v.budget.trim()) lines.push(`Budget: ${v.budget.trim()}`);
+  lines.push("");
+  lines.push(v.message.trim());
+  lines.push("");
+  lines.push("(Sent from the NEXORA AI website)");
+  return lines.join("\n");
+}
 
-  // A "Discuss this solution" button elsewhere on the page can preselect the service.
+const telegramUrl = (text: string) =>
+  `https://t.me/${siteConfig.contact.telegram}?text=${encodeURIComponent(text)}`;
+const emailUrl = (v: Values, text: string) =>
+  `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(`Project request: ${v.service || "AI solution"}`)}&body=${encodeURIComponent(text)}`;
+
+export function ContactForm() {
+  const [v, setV] = useState<Values>(EMPTY);
+  const [errors, setErrors] = useState<Errors>({});
+  const [ready, setReady] = useState<string | null>(null); // message after a valid submit
+  const [copied, setCopied] = useState(false);
+
+  // "I want this" buttons elsewhere on the page preselect the service.
   useEffect(() => {
     const pick = (e: Event) => {
-      const v = (e as CustomEvent<string>).detail;
-      if (serviceOptions.includes(v as (typeof serviceOptions)[number])) setService(v);
+      const s = (e as CustomEvent<string>).detail;
+      if (serviceOptions.includes(s as (typeof serviceOptions)[number])) {
+        setV((x) => ({ ...x, service: s }));
+        setReady(null);
+      }
     };
     window.addEventListener(SELECT_SERVICE_EVENT, pick);
     return () => window.removeEventListener(SELECT_SERVICE_EVENT, pick);
   }, []);
 
-  async function onSubmit(ev: FormEvent<HTMLFormElement>) {
+  const set = (k: keyof Values) => (e: { target: { value: string } }) => {
+    setV((x) => ({ ...x, [k]: e.target.value }));
+    if (errors[k as Key]) setErrors((x) => ({ ...x, [k]: undefined }));
+  };
+
+  function onSubmit(ev: FormEvent<HTMLFormElement>) {
     ev.preventDefault();
-    const form = ev.currentTarget;
-    const fd = new FormData(form);
-    const data = Object.fromEntries(fd.entries());
-    const clientErrors = validate({ ...data, consent: fd.get("consent") });
-    setErrors(clientErrors);
-    setFormError(null);
-    if (Object.keys(clientErrors).length) {
-      form.querySelector<HTMLElement>(`[name="${Object.keys(clientErrors)[0]}"]`)?.focus();
+    const errs = validate(v);
+    setErrors(errs);
+    if (Object.keys(errs).length) {
+      ev.currentTarget.querySelector<HTMLElement>(`[name="${Object.keys(errs)[0]}"]`)?.focus();
       return;
     }
-    setStatus("submitting");
+    const text = buildMessage(v);
+    setReady(text);
+    setCopied(false);
+    // Opened directly from the click, so browsers don't block it.
+    window.open(telegramUrl(text), "_blank", "noopener");
+  }
+
+  async function copy() {
+    if (!ready) return;
     try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          company: data.company ?? "",
-          businessType: data.businessType,
-          service: data.service,
-          budget: data.budget ?? "",
-          message: data.message,
-          consent: fd.get("consent") === "on",
-          website: data.website ?? "",
-        }),
-      });
-      const json = await res.json().catch(() => null);
-      if (res.ok && json?.ok) {
-        setStatus("success");
-        form.reset();
-        setService("");
-        return;
-      }
-      if (json?.error?.fields) setErrors(json.error.fields);
-      setFormError(json?.error?.message ?? "Something went wrong. Please try again.");
-      setStatus("error");
+      await navigator.clipboard.writeText(ready);
+      setCopied(true);
     } catch {
-      setFormError("Network error. Check your connection and try again.");
-      setStatus("error");
+      setCopied(false);
     }
   }
 
-  if (status === "success") {
+  if (ready) {
     return (
-      <div role="status" className="flex flex-col items-start gap-4 py-6">
-        <CheckCircle2 size={40} className="text-ok" />
-        <h3 className="font-display text-2xl font-semibold">Request sent</h3>
-        <p className="max-w-[46ch] text-muted">
-          Thank you. We&rsquo;ve received your request and will get back to you by email shortly to discuss your
-          project.
-        </p>
-        <Button variant="outline" onClick={() => setStatus("idle")}>
-          Send another request
-        </Button>
+      <div role="status" className="flex flex-col gap-5">
+        <div>
+          <h3 className="font-display text-2xl font-semibold">Your message is ready</h3>
+          <p className="mt-2 max-w-[52ch] text-muted">
+            Telegram should have opened in a new tab with this message. Just press Send there. If it didn&rsquo;t open,
+            use one of the buttons below.
+          </p>
+        </div>
+        <pre className="max-h-64 overflow-auto rounded-[12px] border border-line bg-black/40 p-4 font-sans text-[0.9rem] leading-relaxed whitespace-pre-wrap text-text">
+          {ready}
+        </pre>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={telegramUrl(ready)} target="_blank" rel="noopener" className={buttonClasses("primary", "lg")}>
+            <Send size={17} />
+            Open Telegram
+          </a>
+          <a href={emailUrl(v, ready)} className={buttonClasses("outline", "lg")}>
+            <Mail size={17} />
+            Send by email
+          </a>
+          <Button variant="ghost" size="lg" onClick={copy}>
+            {copied ? <Check size={17} className="text-ok" /> : <Copy size={17} />}
+            {copied ? "Copied" : "Copy message"}
+          </Button>
+        </div>
+        <button type="button" onClick={() => setReady(null)} className="self-start text-[0.88rem] text-muted underline underline-offset-2 hover:text-text">
+          Edit the details
+        </button>
       </div>
     );
   }
@@ -106,18 +132,15 @@ export function ContactForm() {
   const err = (k: Key) => (errors[k] ? { "aria-invalid": true as const, "aria-describedby": `lead-${k}-error` } : {});
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
       <Field id="lead-name" label="Your name" error={errors.name}>
-        <input id="lead-name" name="name" autoComplete="name" maxLength={100} className={inputClasses} {...err("name")} />
+        <input id="lead-name" name="name" autoComplete="name" maxLength={100} value={v.name} onChange={set("name")} className={inputClasses} {...err("name")} />
       </Field>
-      <Field id="lead-email" label="Email" error={errors.email}>
-        <input id="lead-email" name="email" type="email" autoComplete="email" maxLength={200} className={inputClasses} {...err("email")} />
-      </Field>
-      <Field id="lead-company" label="Company (optional)" error={errors.company}>
-        <input id="lead-company" name="company" autoComplete="organization" maxLength={150} className={inputClasses} {...err("company")} />
+      <Field id="lead-company" label="Company (optional)">
+        <input id="lead-company" name="company" autoComplete="organization" maxLength={150} value={v.company} onChange={set("company")} className={inputClasses} />
       </Field>
       <Field id="lead-businessType" label="Type of business" error={errors.businessType}>
-        <select id="lead-businessType" name="businessType" defaultValue="" className={`${inputClasses} nx-select appearance-none pr-10`} {...err("businessType")}>
+        <select id="lead-businessType" name="businessType" value={v.businessType} onChange={set("businessType")} className={`${inputClasses} nx-select appearance-none pr-10`} {...err("businessType")}>
           <option value="" disabled>Choose one</option>
           {businessTypes.map((b) => (
             <option key={b} value={b} className="bg-panel">{b}</option>
@@ -125,23 +148,18 @@ export function ContactForm() {
         </select>
       </Field>
       <Field id="lead-service" label="Service you need" error={errors.service}>
-        <select
-          id="lead-service"
-          name="service"
-          value={service}
-          onChange={(e) => setService(e.target.value)}
-          className={`${inputClasses} nx-select appearance-none pr-10`}
-          {...err("service")}
-        >
+        <select id="lead-service" name="service" value={v.service} onChange={set("service")} className={`${inputClasses} nx-select appearance-none pr-10`} {...err("service")}>
           <option value="" disabled>Choose one</option>
           {serviceOptions.map((s) => (
             <option key={s} value={s} className="bg-panel">{s}</option>
           ))}
         </select>
       </Field>
-      <Field id="lead-budget" label="Your budget (optional)" error={errors.budget} hint="Any budget is welcome. We'll propose what fits it.">
-        <input id="lead-budget" name="budget" maxLength={100} placeholder="For example €500 or €3,000" className={inputClasses} {...err("budget")} />
-      </Field>
+      <div className="sm:col-span-2">
+        <Field id="lead-budget" label="Your budget (optional)" hint="Any budget is welcome. We'll propose what fits it.">
+          <input id="lead-budget" name="budget" maxLength={100} value={v.budget} onChange={set("budget")} placeholder="For example €500 or €3,000" className={inputClasses} />
+        </Field>
+      </div>
       <div className="sm:col-span-2">
         <Field
           id="lead-message"
@@ -149,40 +167,18 @@ export function ContactForm() {
           error={errors.message}
           hint="For example: customers ask the same questions all day, or we copy orders between two systems by hand."
         >
-          <textarea id="lead-message" name="message" rows={5} maxLength={3000} className={`${inputClasses} resize-y`} {...err("message")} />
+          <textarea id="lead-message" name="message" rows={5} maxLength={2000} value={v.message} onChange={set("message")} className={`${inputClasses} resize-y`} {...err("message")} />
         </Field>
       </div>
 
-      {/* honeypot: hidden from people, visible to naive bots */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="lead-website">Website</label>
-        <input id="lead-website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
-
-      <div className="sm:col-span-2">
-        <label className="flex items-start gap-3 text-[0.86rem] text-muted">
-          <input type="checkbox" name="consent" className="mt-1 h-4 w-4 shrink-0 accent-[var(--nx-cyan)]" {...err("consent")} />
-          <span>
-            I agree that {siteConfig.name} uses these details to reply to my request, as described in the{" "}
-            <Link href="/privacy" className="text-text underline underline-offset-2 hover:text-cyan">Privacy Policy</Link>.
-          </span>
-        </label>
-        {errors.consent && <p id="lead-consent-error" className="mt-1.5 text-[0.78rem] text-danger">{errors.consent}</p>}
-      </div>
-
-      {formError && (
-        <div role="alert" className="rounded-[10px] border border-danger/40 bg-danger/[0.07] px-3.5 py-2.5 text-[0.86rem] text-[#ffc6d1] sm:col-span-2">
-          {formError}{" "}
-          <a href={`https://t.me/${siteConfig.contact.telegram}`} target="_blank" rel="noopener" className="underline">Telegram</a>
-          {" · "}
-          <a href={`mailto:${siteConfig.contact.email}`} className="underline">{siteConfig.contact.email}</a>
-        </div>
-      )}
-
-      <div className="sm:col-span-2">
-        <Button type="submit" size="lg" disabled={status === "submitting"} className="w-full sm:w-auto">
-          {status === "submitting" ? (<><Loader2 size={17} className="animate-spin" /> Sending…</>) : "Send request"}
+      <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
+        <Button type="submit" size="lg" className="w-full sm:w-auto">
+          <Send size={17} />
+          Send via Telegram
         </Button>
+        <p className="text-[0.82rem] text-faint">
+          Opens Telegram with your message ready to send. Nothing is stored on this website.
+        </p>
       </div>
     </form>
   );

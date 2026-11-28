@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><script src="../base.js"></script>
+<style>
+.shop{left:40px;top:92px;width:690px;height:500px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:20px}
+.prod{border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:10px;font-size:14px}
+.prod b{display:block;height:110px;border-radius:8px;margin-bottom:8px;background:linear-gradient(135deg,#2a3560,#141a30)}.prod:nth-child(2) b{background:linear-gradient(135deg,#3a2350,#141a30)}.prod:nth-child(3) b{background:linear-gradient(135deg,#1f4a55,#141a30)}.prod:nth-child(4) b{background:linear-gradient(135deg,#4a2a3a,#141a30)}.prod:nth-child(6) b{background:linear-gradient(135deg,#24405a,#141a30)}
+.prod .pr{color:var(--muted);font-size:13px}
+.hl{border-color:rgba(25,227,255,.7)!important;box-shadow:0 0 26px -6px rgba(25,227,255,.6)}
+.cart{position:absolute;right:16px;top:8px;font-size:14px;padding:4px 10px;border-radius:8px;border:1px solid var(--line)}
+.chat{left:760px;top:92px;width:480px;height:500px;display:flex;flex-direction:column}
+.msgs{flex:1;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 16%)}
+.recs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.rec{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px}
+.rec i{width:44px;height:44px;border-radius:8px;flex:none;background:linear-gradient(135deg,#2f6bff,#ff2bd6)}
+.why{color:var(--muted);font-size:13px}
+.painbox{position:absolute;left:150px;top:300px;font-family:SG;font-size:24px;padding:14px 20px;border-radius:12px;background:rgba(30,6,14,.94);border:1px solid rgba(255,92,122,.45)}
+</style></head><body><div id="stage"><div id="top"></div>
+<div class="win shop"><div class="bar dots"><i></i><i></i><i></i><span style="margin-left:8px">stride-store.shop · Running shoes (148 products)</span><span class="cart" id="cart">Cart 0</span></div>
+<div class="grid"><div class="prod" id="p0"><b></b>Aero Stride<div class="pr">€109</div></div><div class="prod" id="p1"><b></b>Trail Grip 3<div class="pr">€129</div></div><div class="prod"><b></b>City Run Lite<div class="pr">€79</div></div>
+<div class="prod" id="p3"><b></b>Balance Pro<div class="pr">€115</div></div><div class="prod"><b></b>Sprint X<div class="pr">€139</div></div><div class="prod" id="p5"><b></b>Comfort Glide<div class="pr">€95</div></div></div></div>
+<div class="painbox" id="pain">148 products. Which one is right for me?</div>
+<div class="win chat neon"><div class="bar"><span class="h" style="color:#eef1fa;font-size:16px">Shopping assistant</span></div>
+<div class="msgs">
+ <div class="bub u" id="m1"></div>
+ <div class="typing" id="d1"><i></i><i></i><i></i></div>
+ <div class="bub b" id="m2">Here are 3 stability shoes for flat feet under €120:</div>
+ <div class="recs" id="recs"><div class="rec" id="c0"><i></i><div><b>Aero Stride</b> €109<div class="why">Arch support, extra cushioning</div></div></div><div class="rec" id="c1"><i></i><div><b>Balance Pro</b> €115<div class="why">Firm stability frame</div></div></div><div class="rec" id="c2"><i></i><div><b>Comfort Glide</b> €95<div class="why">Wide fit, soft heel</div></div></div></div>
+ <div class="bub u" id="m3"></div>
+ <div class="bub b" id="m4">Go for the Aero Stride: built for 10 km and more. Size 42 is in stock. Add it to your cart?</div>
+ <div class="bub u" id="m5"></div>
+</div></div>
+<div class="toast" id="toast" style="left:250px;top:470px"><span class="ok" style="font-size:22px">✓</span><b>Aero Stride, size 42 added to cart</b></div>
+<div id="cap"></div><div id="end"></div><div id="bar"></div></div>
+<script>
+window.SCENE={title:"E-commerce AI Solutions",tagline:"A personal shopping consultant on every product page, 24/7.",dur:19,end:16.5,
+caps:[[0,3.8,"pain","Shoppers can't find the right product, so they leave without buying."],[3.8,13.5,"sol","An AI consultant asks what they need and recommends the right products."],[13.5,19,"res","Better advice, more confident shoppers, more completed orders."]],
+render(t){
+ show("#pain",t,.6,1.1,10,3.6);
+ const sh=(sel,a,disp="block")=>{const el=$(sel);el.style.display=t>=a?disp:"none";show(el,t,a,a+.35,10)};
+ $("#m1").style.display=t>=4.0?"block":"none"; type("#m1","I need running shoes for flat feet, under €120.",t,4.0,5.6);
+ dots("#d1",t,5.8,6.6); sh("#m2",6.6); sh("#recs",7.0,"flex");
+ ["#p0","#p3","#p5"].forEach((s,i)=>$(s).classList.toggle("hl",t>=7.2+i*.3&&t<10.8||(s=="#p0"&&t>=10.8)));
+ $("#m3").style.display=t>=9.0?"block":"none"; type("#m3","Which one is best for long distances?",t,9.0,10.3);
+ sh("#m4",10.8);
+ $("#m5").style.display=t>=12.6?"block":"none"; type("#m5","Yes, add it",t,12.6,13.1);
+ $("#cart").textContent=t>=13.5?"Cart 1":"Cart 0"; $("#cart").style.borderColor=t>=13.5?"rgba(53,240,161,.7)":"";
+ show("#toast",t,13.5,14,14);
+}};
+</script></body></html>

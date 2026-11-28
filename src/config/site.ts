@@ -1,7 +1,4 @@
-/**
- * Public site configuration.
- * NEXORA AI is a demonstration brand: a showcase of AI solutions for business built by AI Studio.
- */
+/** Public site configuration. Contact details here are shown on the website. */
 export const builtBy = {
   name: "AI Studio",
   url: "https://aistudio-saas.com",
@@ -12,40 +9,39 @@ export const siteConfig = {
   shortName: "Nexora",
   tagline: "Automate complexity. Scale exponentially.",
   description:
-    "A live demonstration of AI solutions for business: intelligent assistants, workflow automation and custom AI systems, built by AI Studio.",
+    "AI chatbots, intelligent assistants, business process automation, AI integration, e-commerce AI and custom AI solutions for small and medium-sized businesses. 100% remote, built to fit your budget.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  contact: {
+    email: "hello.aistudiodeveloper@gmail.com",
+    // Telegram username without @ — check it before launch.
+    telegram: "aideveloperstudio",
+  },
 } as const;
 
 export const navLinks = [
-  { label: "Solutions", href: "/#features" },
-  { label: "Showcase", href: "/#showcase" },
-] as const;
-
-export const resourceLinks = [
-  { label: "Interactive demo", href: "/demo", description: "Run the Nexora Core workflow" },
-  { label: "Solutions in detail", href: "/services", description: "What can be built and why it pays off" },
-  { label: "Lead form demo", href: "/contact", description: "See a validated lead capture flow" },
-  { label: "All capabilities", href: "/features", description: "Six building blocks for business AI" },
+  { label: "How we work", href: "/#process" },
+  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export const serviceOptions = [
-  "AI chatbot",
-  "AI business assistant",
-  "Workflow automation",
-  "AI integration",
-  "E-commerce AI",
-  "Custom AI solution",
+  "AI Chatbot Development",
+  "AI Assistant Development",
+  "Business Process Automation",
+  "AI Integration",
+  "E-commerce AI Solutions",
+  "Custom AI Solutions",
   "Not sure yet",
 ] as const;
 
 export const businessTypes = [
-  "E-commerce",
+  "Online store",
   "Professional services",
   "Retail",
-  "Hospitality",
-  "Healthcare",
+  "Hospitality and restaurants",
+  "Healthcare and beauty",
   "Real estate",
   "Education",
-  "SaaS / Tech",
+  "Manufacturing and logistics",
+  "Tech / start-up",
   "Other",
 ] as const;

@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { Play } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
-import { OpenChatButton } from "@/components/ui/OpenChatButton";
 import { Ribbons } from "./Ribbons";
 import { Starfield } from "./Starfield";
 import type { ReactNode } from "react";
@@ -21,7 +20,7 @@ export function Hero({ children }: { children?: ReactNode }) {
         };
 
   return (
-    <section className="relative isolate overflow-hidden pt-[150px] pb-20 md:pt-[168px]" aria-labelledby="hero-title">
+    <section className="relative isolate overflow-hidden pt-[120px] pb-16 md:pt-[136px]" aria-labelledby="hero-title">
       {/* background layers */}
       <div className="absolute inset-0 -z-10">
         <Starfield className="absolute inset-0" />
@@ -31,7 +30,7 @@ export function Hero({ children }: { children?: ReactNode }) {
 
       <div className="nx-container flex flex-col items-center text-center">
         <motion.div {...rise(0)}>
-          <Badge>AI SOLUTIONS FOR BUSINESS</Badge>
+          <Badge>AI DEVELOPMENT FOR BUSINESS</Badge>
         </motion.div>
 
         <motion.h1
@@ -42,15 +41,17 @@ export function Hero({ children }: { children?: ReactNode }) {
           Automate complexity. <span className="whitespace-nowrap">Scale exponentially.</span>
         </motion.h1>
 
-        <motion.p {...rise(0.16)} className="mt-6 max-w-[58ch] text-[1.05rem] text-muted md:text-lg">
-          A working showcase of AI assistants, workflow automation and custom AI systems that take routine work off a
-          business, from data to decision. Explore the demos, then get one built around your own processes.
+        <motion.p {...rise(0.16)} className="mt-6 max-w-[60ch] text-[1.05rem] text-muted md:text-lg">
+          We build AI chatbots, intelligent assistants and automations that answer your customers, take routine work
+          off your team and help your business grow. 100% remote, any budget welcome.
         </motion.p>
 
         <motion.div {...rise(0.24)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <OpenChatButton size="lg" />
-          <ButtonLink href="/#demo" variant="outline" size="lg">
-            View Demo
+          <ButtonLink href="/#contact" size="lg">
+            Discuss your project
+          </ButtonLink>
+          <ButtonLink href="/#services" variant="outline" size="lg">
+            See solutions in action
             <Play size={15} className="text-magenta transition-transform group-hover:translate-x-0.5" />
           </ButtonLink>
         </motion.div>

@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><script src="../base.js"></script>
+<style>
+.crm{left:40px;top:92px;width:1200px;height:500px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:14px;padding:12px 16px;border-bottom:1px solid var(--line)}
+td{padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.05);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:3px 9px;border-radius:6px}
+.t-ref{background:rgba(255,43,214,.14);color:#ffc2f1}.t-del{background:rgba(47,107,255,.18);color:#c4d4ff}.t-sal{background:rgba(53,240,161,.14);color:#c4ffe6}
+.pr-h{color:var(--bad);font-weight:600}.pr-l{color:var(--muted)}
+.aibtn{position:absolute;right:16px;top:6px;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid rgba(25,227,255,.6);color:#cdf6ff;background:rgba(25,227,255,.1)}
+.panel{position:absolute;right:20px;top:100px;width:440px;padding:18px;border-radius:14px;background:#0c1328;border:1px solid rgba(25,227,255,.5);box-shadow:0 0 40px -8px rgba(25,227,255,.5);font-size:16px;line-height:1.45}
+.panel h4{font-family:SG;font-size:15px;color:var(--cyan);margin:10px 0 4px}
+.sel{background:rgba(25,227,255,.06)}
+</style></head><body><div id="stage"><div id="top"></div>
+<div class="win crm"><div class="bar dots"><i></i><i></i><i></i><span style="margin-left:8px">Your help desk · Tickets</span></div>
+<div class="aibtn" id="aib">✦ AI inside your help desk</div>
+<table><thead><tr><th>#</th><th>Subject</th><th>Customer</th><th id="h1">Topic</th><th id="h2">Priority</th></tr></thead><tbody>
+<tr id="tr0"><td>1042</td><td>Item arrived damaged, need replacement</td><td>J. Weber</td><td><span class="tag t-ref" id="a0">Replacement</span></td><td><span class="pr-h" id="b0">High</span></td></tr>
+<tr id="tr1"><td>1041</td><td>Where is my order? Ordered last Monday</td><td>S. Laurent</td><td><span class="tag t-del" id="a1">Delivery</span></td><td><span class="pr-l" id="b1">Normal</span></td></tr>
+<tr id="tr2"><td>1040</td><td>Do you offer volume discounts for 200 units?</td><td>K. Ahmed</td><td><span class="tag t-sal" id="a2">Sales lead</span></td><td><span class="pr-h" id="b2">High</span></td></tr>
+<tr id="tr3"><td>1039</td><td>How do I change my delivery address?</td><td>M. Rossi</td><td><span class="tag t-del" id="a3">Delivery</span></td><td><span class="pr-l" id="b3">Normal</span></td></tr>
+<tr id="tr4"><td>1038</td><td>Invoice shows the wrong VAT number</td><td>P. Jansen</td><td><span class="tag t-ref" id="a4">Billing</span></td><td><span class="pr-l" id="b4">Normal</span></td></tr>
+</tbody></table>
+<div class="panel" id="pan"><div class="h" style="font-size:18px;font-weight:600">Ticket #1042 · AI summary</div>
+<h4>Summary</h4><span id="sum"></span><h4>Customer mood</h4><span id="mood"></span><h4>Suggested action</h4><span id="act"></span></div>
+</div>
+<div id="cap"></div><div id="end"></div><div id="bar"></div></div>
+<script>
+window.SCENE={title:"AI Integration",tagline:"AI added to the tools you already use. No new software to learn.",dur:18,end:15.5,
+caps:[[0,3.8,"pain","Your tools hold the data, but people still read and sort everything by hand."],[3.8,8.6,"sol","We add AI inside your existing system: every ticket sorted and prioritised."],[8.6,12.8,"sol","Open a ticket and get a summary and the next step instantly."],[12.8,18,"res","Same tools, same team. The work gets done faster."]],
+render(t){
+ fade("#aib",t,3.9); fade("#h1",t,3.9); fade("#h2",t,3.9);
+ for(let i=0;i<5;i++){fade("#a"+i,t,4.4+i*.65);fade("#b"+i,t,4.6+i*.65);}
+ $("#tr0").className=t>=8.8?"sel":"";
+ show("#pan",t,9.0,9.5,0); $("#pan").style.transform=`translateX(${(1-ease(p(t,9,9.5)))*40}px)`;
+ type("#sum","Parcel arrived with a broken lamp base. Customer wants a replacement before Friday.",t,9.5,11.2);
+ type("#mood","Upset, but polite",t,11.2,11.7);
+ type("#act","Send a replacement with express shipping and apologise.",t,11.7,12.8);
+}};
+</script></body></html>

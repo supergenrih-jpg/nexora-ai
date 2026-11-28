@@ -27,14 +27,15 @@ export type ChatMessage = z.infer<typeof chatRequestSchema>["messages"][number];
 /* ---------------- leads ---------------- */
 export const leadSchema = z.object({
   name: z.string("Please enter your name").trim().min(2, "Please enter your name").max(100),
-  email: z.email("Please enter a valid business email").trim().max(200),
-  company: z.string("Please enter your company name").trim().min(1, "Please enter your company name").max(150),
-  businessType: z.enum(businessTypes, "Please choose a business type"),
+  email: z.email("Please enter a valid email").trim().max(200),
+  company: z.string().trim().max(150).optional().or(z.literal("")),
+  businessType: z.enum(businessTypes, "Please choose your type of business"),
   service: z.enum(serviceOptions, "Please choose a service"),
+  budget: z.string().trim().max(100, "Please keep the budget under 100 characters").optional().or(z.literal("")),
   message: z
-    .string("Please describe the challenge")
+    .string("Please describe your task")
     .trim()
-    .min(20, "Please describe the challenge in at least 20 characters")
+    .min(10, "Please describe your task in at least 10 characters")
     .max(3000, "Please keep the description under 3000 characters"),
   consent: z.literal(true, "Please accept the privacy policy to continue"),
   // honeypot — must stay empty

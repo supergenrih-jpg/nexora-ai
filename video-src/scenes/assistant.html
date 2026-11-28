@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><script src="../base.js"></script>
+<style>
+.app{left:40px;top:92px;width:1200px;height:500px;display:grid;grid-template-columns:300px 1fr}
+.side{border-right:1px solid var(--line);padding:18px}
+.doc{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;margin-bottom:8px;border:1px solid transparent;font-size:16px}
+.doc .ic{width:30px;height:36px;border-radius:5px;background:#1c2440;position:relative;flex:none}
+.doc .ic:after{content:"";position:absolute;left:6px;right:6px;top:10px;height:2px;background:#3a4568;box-shadow:0 6px 0 #3a4568,0 12px 0 #3a4568}
+.main{display:flex;flex-direction:column;padding:20px 26px;overflow:hidden}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%)}
+.src{display:inline-flex;margin-top:8px;font-size:13px;padding:3px 9px;border-radius:6px;background:rgba(25,227,255,.1);color:#bff3ff;border:1px solid rgba(25,227,255,.35)}
+.draft{border:1px solid rgba(255,43,214,.45);border-radius:12px;padding:14px 16px;background:rgba(255,43,214,.05);font-size:17px;line-height:1.45;margin-bottom:12px;max-width:88%}
+.search{font-size:15px;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(25,227,255,.25);border-top-color:var(--cyan)}
+</style></head><body><div id="stage"><div id="top"></div>
+<div class="win app neon"><div class="side"><div class="h mu" style="font-size:14px;margin-bottom:12px">Company files</div>
+ <div class="doc" id="f0"><span class="ic"></span>Price list 2026.xlsx</div>
+ <div class="doc" id="f1"><span class="ic"></span>Onboarding guide.docx</div>
+ <div class="doc" id="f2"><span class="ic"></span>Refund policy.pdf</div>
+ <div class="doc" id="f3"><span class="ic"></span>Supplier contracts.pdf</div>
+ <div class="doc" id="f4"><span class="ic"></span>Support FAQ.md</div>
+</div>
+<div class="main"><div class="h" style="font-size:18px;margin-bottom:6px">Team assistant</div>
+ <div class="msgs">
+  <div class="bub u" id="m1"></div>
+  <div class="search" id="srch"><span class="spin" id="spin"></span><span id="stxt">Searching 5 company files…</span></div>
+  <div class="bub b" id="m2">Refunds are accepted within 30 days. After that, offer store credit (section 4.2). Orders over €500 can be approved by a manager.<br><span class="src">Source: Refund policy.pdf, page 3</span></div>
+  <div class="bub u" id="m3"></div>
+  <div class="draft" id="dr"><div class="mg" style="font-size:13px;margin-bottom:6px">Draft reply</div><span id="drt"></span></div>
+ </div></div></div>
+<div class="toast" id="toast" style="left:860px;top:110px"><span class="ok" style="font-size:22px">✓</span><b>Reply ready to send</b></div>
+<div id="cap"></div><div id="end"></div><div id="bar"></div></div>
+<script>
+const DR="Hi Mark, thank you for getting in touch. Our refund window is 30 days, but we'd be glad to offer you store credit for the full amount of your order.";
+window.SCENE={title:"AI Assistant Development",tagline:"An assistant that knows your documents and helps your team work faster.",dur:19,end:16.5,
+caps:[[0,3.8,"pain","Your team spends hours searching files for the same answers."],[3.8,9,"sol","An AI assistant finds the answer in your own documents, in seconds."],[9,13.5,"sol","Then it drafts the reply, in your company's tone."],[13.5,19,"res","Less searching, faster replies, fewer interruptions for your team."]],
+render(t){
+ const sh=(sel,a)=>{const el=$(sel);el.style.display=t>=a?"":"none";show(el,t,a,a+.35,10)};
+ $("#m1").style.display=t>=.6?"block":"none"; type("#m1","A client wants a refund 40 days after purchase. What's our policy?",t,.6,3.0);
+ // pain: files flicker as if manually opened
+ for(let i=0;i<5;i++){const d=$("#f"+i);let hi=0;
+  if(t<3.8){hi=Math.max(0,Math.sin((t*2.2-i*.8))) * .5}
+  if(t>=4.2&&t<5.8){hi=Math.abs(Math.sin((t-4.2)*6-i))>.7?.8:.15}
+  if(t>=5.8&&i==2)hi=1;
+  d.style.background=`rgba(25,227,255,${hi*.12})`;d.style.borderColor=`rgba(25,227,255,${hi*.6})`;}
+ sh("#srch",4.0); $("#spin").style.transform=`rotate(${t*400}deg)`; $("#spin").style.display=t<5.8?"":"none";
+ $("#stxt").textContent=t<5.8?"Searching 5 company files…":"Found in Refund policy.pdf";
+ sh("#m2",6.0);
+ $("#m3").style.display=t>=8.6?"block":"none"; type("#m3","Draft a polite reply to the client.",t,8.6,9.8);
+ sh("#dr",10.2); type("#drt",DR,t,10.4,13.2);
+ show("#toast",t,13.6,14.1,14);
+}};
+</script></body></html>

@@ -1,11 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AlertTriangle, ArrowUp, MessageSquare, RotateCcw, X } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
 import { ASSISTANT_GREETING } from "@/config/assistant";
-import { builtBy } from "@/config/site";
 
 const GREETING = ASSISTANT_GREETING;
 const MAX_CHARS = 1000;
@@ -271,28 +271,26 @@ export function ChatWidget() {
                         Try again
                       </button>
                     )}
-                    <a
-                      href={builtBy.url}
-                      target="_blank"
-                      rel="noopener"
+                    <Link
+                      href="/#contact"
+                      onClick={() => setOpen(false)}
                       className="rounded-md border border-current/30 px-2.5 py-1 text-xs hover:bg-white/[0.06]"
                     >
-                      Contact {builtBy.name} instead
-                    </a>
+                      Send us a request instead
+                    </Link>
                   </div>
                 </div>
               )}
 
               {userTurns >= 2 && !pending && !problem && (
                 <div className="flex justify-start">
-                  <a
-                    href={builtBy.url}
-                    target="_blank"
-                    rel="noopener"
+                  <Link
+                    href="/#contact"
+                    onClick={() => setOpen(false)}
                     className="nx-neon-border rounded-[10px] bg-white/[0.03] px-3 py-2 text-[0.8rem] text-text hover:bg-white/[0.07]"
                   >
-                    Get a solution like this from {builtBy.name}
-                  </a>
+                    Discuss your project with us
+                  </Link>
                 </div>
               )}
             </div>
